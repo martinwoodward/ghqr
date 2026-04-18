@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b1f24" />
+    <meta
+      name="description"
+      content="OctoQR — generate QR codes for URLs, Wi-Fi networks and digital business cards."
+    />
+    <title>OctoQR — QR code generator</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="qr_code_generator_header">
+        <div class="qr_code_generator_header_wrapper">
+          <span class="logo_mark" aria-hidden="true">
+            <!-- GitHub mark -->
+            <svg viewBox="0 0 16 16" width="48" height="48" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+          </span>
+          <div>
+            <h1 class="qr_code_generator_title">OctoQR</h1>
+            <p class="qr_code_generator_header_subtitle_text">QR code creator</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="home">
+        <section class="qr_form__qr_code_container">
+          <!-- ===== Form ===== -->
+          <form class="qr_form_container" id="qr-form" autocomplete="off">
+            <div class="form_field">
+              <label class="field_label" for="qr-type">Content type</label>
+              <select id="qr-type" class="select_input">
+                <option value="url">URL / Text</option>
+                <option value="wifi">Wi-Fi network</option>
+                <option value="vcard">Virtual business card (vCard)</option>
+              </select>
+              <p class="field_caption" id="type-caption">
+                Any URL or text — not limited to gh.io links.
+              </p>
+            </div>
+
+            <!-- URL fields -->
+            <fieldset class="field_group" data-fields="url">
+              <div class="form_field">
+                <label class="field_label" for="url-input">URL or text</label>
+                <input
+                  id="url-input"
+                  class="text_input"
+                  type="text"
+                  placeholder="https://gh.io/"
+                  value="https://gh.io/"
+                />
+              </div>
+            </fieldset>
+
+            <!-- Wi-Fi fields -->
+            <fieldset class="field_group hidden" data-fields="wifi">
+              <div class="form_field">
+                <label class="field_label" for="wifi-ssid">Network name (SSID)</label>
+                <input id="wifi-ssid" class="text_input" type="text" placeholder="MyNetwork" />
+              </div>
+              <div class="form_row">
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="wifi-password">Password</label>
+                  <input id="wifi-password" class="text_input" type="text" placeholder="•••••••••" />
+                </div>
+                <div class="form_field">
+                  <label class="field_label" for="wifi-encryption">Security</label>
+                  <select id="wifi-encryption" class="select_input">
+                    <option value="WPA">WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">None</option>
+                  </select>
+                </div>
+              </div>
+              <label class="checkbox_field">
+                <input type="checkbox" id="wifi-hidden" />
+                <span>Hidden network</span>
+              </label>
+            </fieldset>
+
+            <!-- vCard fields -->
+            <fieldset class="field_group hidden" data-fields="vcard">
+              <div class="form_field">
+                <label class="field_label" for="vc-handle">GitHub handle</label>
+                <div class="input_with_status">
+                  <input
+                    id="vc-handle"
+                    class="text_input"
+                    type="text"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="mona"
+                  />
+                  <span class="lookup_status" id="vc-handle-status" aria-live="polite"></span>
+                </div>
+                <p class="field_caption">
+                  Auto-fills the fields below from the public GitHub profile.
+                </p>
+              </div>
+              <div class="form_row">
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-first">First name</label>
+                  <input id="vc-first" class="text_input" type="text" placeholder="Mona" />
+                </div>
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-last">Last name</label>
+                  <input id="vc-last" class="text_input" type="text" placeholder="Lisa" />
+                </div>
+              </div>
+              <div class="form_row">
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-org">Organization</label>
+                  <input id="vc-org" class="text_input" type="text" placeholder="GitHub" />
+                </div>
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-title">Title</label>
+                  <input id="vc-title" class="text_input" type="text" placeholder="Octocat" />
+                </div>
+              </div>
+              <div class="form_row">
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-phone">Phone</label>
+                  <input id="vc-phone" class="text_input" type="tel" placeholder="+1 555 123 4567" />
+                </div>
+                <div class="form_field flex_grow">
+                  <label class="field_label" for="vc-email">Email</label>
+                  <input id="vc-email" class="text_input" type="email" placeholder="mona@github.com" />
+                </div>
+              </div>
+              <div class="form_field">
+                <label class="field_label" for="vc-url">Website</label>
+                <input id="vc-url" class="text_input" type="url" placeholder="https://github.com/mona" />
+              </div>
+              <div class="form_field">
+                <label class="field_label" for="vc-address">Address</label>
+                <input
+                  id="vc-address"
+                  class="text_input"
+                  type="text"
+                  placeholder="88 Colin P Kelly Jr St, San Francisco, CA"
+                />
+              </div>
+              <div class="form_field">
+                <label class="field_label" for="vc-note">Note</label>
+                <input id="vc-note" class="text_input" type="text" placeholder="" />
+              </div>
+            </fieldset>
+
+            <!-- Style options (apply to all types) -->
+            <div class="qr_size_format_theme_input_container">
+              <div class="form_field qr_type_input">
+                <label class="field_label" for="theme-input">Theme</label>
+                <select id="theme-input" class="select_input">
+                  <option value="COLOURED">Coloured (GitHub green)</option>
+                  <option value="BW">Black &amp; White</option>
+                </select>
+              </div>
+              <div class="form_field qr_size_input">
+                <label class="field_label" for="size-input">Size (px)</label>
+                <input
+                  id="size-input"
+                  class="text_input"
+                  type="number"
+                  min="200"
+                  max="2000"
+                  step="50"
+                  value="800"
+                />
+                <p class="field_caption">Used for downloaded image only.</p>
+              </div>
+              <div class="form_field qr_type_input">
+                <label class="field_label" for="format-input">Download as</label>
+                <select id="format-input" class="select_input">
+                  <option value="png">PNG</option>
+                  <option value="svg">SVG</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WEBP</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" id="download-btn" class="primary_button">
+              Download QR code
+            </button>
+            <p class="error_text hidden" id="error-text"></p>
+          </form>
+
+          <!-- ===== Preview ===== -->
+          <section class="qr__qr_preview">
+            <div class="qr__qr_card" id="qr-card">
+              <div class="qr__qr_code" id="qr-canvas"></div>
+              <p class="qr_code_generator__automatic_refresh_note">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.001 7.001 0 0 1 14.95 7.16a.75.75 0 1 1-1.49.178A5.501 5.501 0 0 0 8 2.5Zm-6.21 6.357a.75.75 0 0 1 .83.654 5.501 5.501 0 0 0 9.611 2.95l-1.205-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.001 7.001 0 0 1 1.137 9.687a.75.75 0 0 1 .654-.83Z"/>
+                </svg>
+                <span>QR code preview refreshes automatically as you type.</span>
+              </p>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Built with <a href="https://github.com/kozakdenys/qr-code-styling">qr-code-styling</a>.
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
